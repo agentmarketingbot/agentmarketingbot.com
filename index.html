@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Marketing Bot — AI-Powered Marketing for Real Estate Agents</title>
+  <meta name="description" content="Agent Marketing Bot automates your real estate marketing — signage, social media, listings, and lead follow-up, all powered by AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0b0f;
+      --surface: #12141a;
+      --border: #1e2030;
+      --text: #e4e6f0;
+      --text-muted: #888aa0;
+      --accent: #6c5ce7;
+      --accent-glow: rgba(108, 92, 231, .25);
+      --green: #00d68f;
+      --radius: 12px;
+      --max-w: 1120px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ─── Nav ─── */
+    nav {
+      position: fixed; top: 0; inset-inline: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(10, 11, 15, .85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .logo {
+      font-weight: 800; font-size: 1.25rem;
+      letter-spacing: -.02em;
+      color: var(--text);
+    }
+    nav .logo span { color: var(--accent); }
+    nav .nav-links { display: flex; gap: 2rem; align-items: center; list-style: none; }
+    nav .nav-links a { color: var(--text-muted); font-size: .9rem; font-weight: 500; transition: color .2s; }
+    nav .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      padding: .5rem 1.25rem;
+      background: var(--accent);
+      color: #fff !important;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .85rem;
+      transition: box-shadow .2s, transform .15s;
+    }
+    .nav-cta:hover { box-shadow: 0 0 24px var(--accent-glow); transform: translateY(-1px); }
+
+    /* ─── Sections ─── */
+    section { padding: 6rem 2rem; }
+    .container { max-width: var(--max-w); margin: 0 auto; }
+    .section-label {
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: .75rem;
+    }
+    h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    /* ─── Hero ─── */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 5rem;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -30%; right: -20%;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero .container { position: relative; z-index: 1; }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.08;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, var(--accent), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary, .btn-secondary {
+      padding: .85rem 2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: box-shadow .2s, transform .15s;
+      display: inline-flex; align-items: center; gap: .5rem;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 30px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--text-muted);
+      transform: translateY(-2px);
+    }
+
+    /* ─── Services ─── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: border-color .2s, transform .15s;
+    }
+    .service-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+    .service-card .icon {
+      width: 48px; height: 48px;
+      background: var(--accent-glow);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+    .service-card h3 { font-size: 1.2rem; margin-bottom: .5rem; }
+    .service-card p { color: var(--text-muted); font-size: .9rem; line-height: 1.65; }
+
+    /* ─── About ─── */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 2rem;
+    }
+    .about-content p { color: var(--text-muted); margin-bottom: 1.25rem; }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .stat .number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .stat .label {
+      font-size: .85rem;
+      color: var(--text-muted);
+      margin-top: .25rem;
+    }
+
+    /* ─── Contact ─── */
+    .contact-inner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .contact-inner h3 { font-size: 1.5rem; margin-bottom: .5rem; }
+    .contact-inner p { color: var(--text-muted); max-width: 400px; }
+    .contact-inner .btn-primary { flex-shrink: 0; }
+
+    /* ─── Footer ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: .85rem;
+    }
+    footer .socials {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    footer .socials a { color: var(--text-muted); font-size: 1.25rem; transition: color .2s; }
+    footer .socials a:hover { color: var(--accent); }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 768px) {
+      nav .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .about-content { grid-template-columns: 1fr; gap: 2rem; }
+      .contact-inner { flex-direction: column; text-align: center; padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ Nav ═══ -->
+  <nav>
+    <div class="logo"><span>AMB</span> · Agent Marketing Bot</div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact" class="nav-cta">Get Started</a></li>
+    </ul>
+  </nav>
+
+  <!-- ═══ Hero ═══ -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <h1>
+        AI-Powered Marketing<br />
+        <span class="highlight">for Real Estate Agents</span>
+      </h1>
+      <p>
+        Agent Marketing Bot automates your brand — from FOR SALE signage and
+        social media assets to listing copy and lead follow-up. You focus on
+        closing deals; we handle the creative.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Get Started →</a>
+        <a href="#services" class="btn-secondary">See Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Services ═══ -->
+  <section id="services">
+    <div class="container">
+      <div class="section-label">Services</div>
+      <h2>Everything your brand needs</h2>
+      <p class="subtitle">
+        One platform that designs, schedules, and tracks your marketing — so
+        you can spend less time creating and more time selling.
+      </p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="icon">🏠</div>
+          <h3>Signage Design</h3>
+          <p>Professional FOR SALE, OPEN HOUSE, and custom yard signs designed to match your brand — delivered in print-ready files.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">📱</div>
+          <h3>Social Media</h3>
+          <p>Auto-generated posts, carousels, and stories for Instagram, Facebook, and LinkedIn — on brand and on schedule.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">📝</div>
+          <h3>Listing Copy</h3>
+          <p>AI-written property descriptions, brochures, and email blasts that highlight every selling point and convert leads.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">📊</div>
+          <h3>Lead Nurture</h3>
+          <p>Automated follow-up sequences, drip campaigns, and market updates that keep you top-of-mind with every prospect.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">🎯</div>
+          <h3>Brand Kits</h3>
+          <p>Consistent color palettes, fonts, and templates across every channel — your brand, unified and recognizable.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">🤖</div>
+          <h3>AI Consultation</h3>
+          <p>Custom AI workflows for your business: chatbots, automated outreach, listing analysis — built to your exact needs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ About ═══ -->
+  <section id="about">
+    <div class="container">
+      <div class="section-label">About</div>
+      <h2>Built by agents, for agents</h2>
+      <div class="about-content">
+        <div>
+          <p>
+            Agent Marketing Bot was born from a simple truth: real estate agents
+            are excellent at selling homes, but marketing themselves is a
+            full-time job on top of a full-time job.
+          </p>
+          <p>
+            We combine AI automation with real-world real estate marketing
+            experience to deliver a complete brand presence — from the physical
+            yard sign to the digital touchpoint — without the overhead of a
+            creative agency.
+          </p>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="number">500+</div>
+            <div class="label">Signs Designed</div>
+          </div>
+          <div class="stat">
+            <div class="number">10k+</div>
+            <div class="label">Posts Scheduled</div>
+          </div>
+          <div class="stat">
+            <div class="number">98%</div>
+            <div class="label">Client Satisfaction</div>
+          </div>
+          <div class="stat">
+            <div class="number">24h</div>
+            <div class="label">Average Turnaround</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Contact ═══ -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <div>
+          <h3>Ready to automate your brand?</h3>
+          <p>Let's talk about what Agent Marketing Bot can do for your business. No commitment, no fluff.</p>
+        </div>
+        <a href="mailto:hello@agentmarketingbot.com" class="btn-primary">hello@agentmarketingbot.com →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Footer ═══ -->
+  <footer>
+    <div class="socials">
+      <a href="#" aria-label="Instagram">📷</a>
+      <a href="#" aria-label="Facebook">👍</a>
+      <a href="#" aria-label="LinkedIn">💼</a>
+      <a href="#" aria-label="X / Twitter">🐦</a>
+    </div>
+    <p>&copy; 2026 Agent Marketing Bot. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
